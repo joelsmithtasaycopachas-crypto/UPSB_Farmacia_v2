@@ -7,6 +7,7 @@ use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -27,6 +28,9 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:Administrador,Químico farmacéutico')->group(function () {
         Route::resource('medicines', MedicineController::class)->except('show');
+        Route::get('/reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
+        Route::get('/reports/sales/pdf', [ReportController::class, 'downloadPdf'])->name('reports.sales.pdf');
+        Route::get('/reports/sales/excel', [ReportController::class, 'downloadExcel'])->name('reports.sales.excel');
     });
 
     Route::middleware('role:Administrador')->group(function () {
