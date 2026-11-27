@@ -43,4 +43,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Sale::class);
     }
+
+    // Indica si el usuario tiene alguno de los roles permitidos
+    public function hasRole(string ...$roles): bool
+    {
+        return $this->role !== null && in_array($this->role->name, $roles, true);
+    }
 }
